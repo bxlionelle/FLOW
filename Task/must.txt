@@ -1,0 +1,42 @@
+📧 Email Setup (Mailtrap)
+
+Go to https://mailtrap.io
+Sign up for free account
+Go to Email Testing → Inboxes → SMTP Settings
+Copy credentials to your .env file
+Test email by creating a new user via API
+Check Mailtrap inbox for the credentials email
+
+
+🔧 Useful Docker Commands
+
+# View logs
+docker-compose logs -f laravel
+
+# Stop containers
+docker-compose down
+
+# Restart containers
+docker-compose restart
+
+# Access Laravel container shell
+docker-compose exec laravel bash
+
+# Run artisan commands
+docker-compose exec laravel php artisan migrate
+docker-compose exec laravel php artisan db:seed
+docker-compose exec laravel php artisan route:list
+
+# Clear caches
+docker-compose exec laravel php artisan cache:clear
+docker-compose exec laravel php artisan config:clear
+docker-compose exec laravel php artisan route:clear
+
+
+🎯 Default Login Credentials
+After seeding, use these credentials:
+
+Admin: admin@projectmanager.com / admin123
+Team Head: teamhead@projectmanager.com / password123
+Team Member: member@projectmanager.com / password123
+Client: client@projectmanager.com / password123

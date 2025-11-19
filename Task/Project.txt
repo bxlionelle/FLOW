@@ -1,0 +1,48 @@
+{
+  "name": "Project Manager API",
+  "folders": [
+    {
+      "name": "Authentication",
+      "requests": [
+        {
+          "name": "Login",
+          "method": "POST",
+          "url": "{{ base_url }}/api/login",
+          "body": {
+            "email": "admin@projectmanager.com",
+            "password": "admin123"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "method": "GET",
+          "url": "{{ base_url }}/api/me",
+          "headers": {
+            "Authorization": "Bearer {{ token }}"
+          }
+        },
+        {
+          "name": "Change Password",
+          "method": "POST",
+          "url": "{{ base_url }}/api/change-password",
+          "headers": {
+            "Authorization": "Bearer {{ token }}"
+          },
+          "body": {
+            "current_password": "admin123",
+            "new_password": "newpassword123",
+            "new_password_confirmation": "newpassword123"
+          }
+        },
+        {
+          "name": "Logout",
+          "method": "POST",
+          "url": "{{ base_url }}/api/logout",
+          "headers": {
+            "Authorization": "Bearer {{ token }}"
+          }
+        }
+      ]
+    }
+  ]
+}

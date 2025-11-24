@@ -1,12 +1,10 @@
 services:
-  # 1. Application Service (PHP-FPM)
   laravel:
-    build: .  # ← Change this line (build from Dockerfile)
-    # image: bxlionelle/dockerized-laravel:latest  # ← Comment out or remove this
-    container_name: laravel_laravel
+    build: ./backend
+    container_name: laravel_app
     restart: unless-stopped
     volumes:
-      - .:/var/www/html
+      - ./backend:/var/www/html
     command: php-fpm
     environment:
       - DB_HOST=mysql
@@ -16,24 +14,25 @@ services:
       - DB_PASSWORD=laravel
     depends_on:
       - mysql
+    networks:
+      - app-network
 
-
-  nginx:
+  nginx-backend:
     image: nginx:stable-alpine
-    container_name: laravel_nginx
+    container_name: laravel_nginx_flow
     restart: unless-stopped
     ports:
-      - "8000:80" # Maps host port 8000 to Nginx port 80
+      - "8000:80"
     volumes:
-      - .:/var/www/html # Mounts the code for Nginx to serve static assets
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf # ⚠️ IMPORTANT: Nginx configuration
+      - ./backend:/var/www/html
+      - ./backend/nginx.conf:/etc/nginx/conf.d/default.conf
     depends_on:
       - laravel
-
-  # 3. Database Service
+    networks:
+      - app-network
   mysql:
-    image: mysql:8.0 # Recommended upgrade from 5.7
-    container_name: laravel_db
+    image: mysql:8.0
+    container_name: laravel_db_flow
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
@@ -44,11 +43,12 @@ services:
       - "3307:3306"
     volumes:
       - db_data:/var/lib/mysql
+    networks:
+      - app-network
 
-  # 4. phpMyAdmin Service
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
-    container_name: laravel_phpmyadmin
+    container_name: laravel_phpmyadmin_flow
     restart: unless-stopped
     environment:
       PMA_HOST: mysql
@@ -57,5 +57,23 @@ services:
       - "8080:80"
     depends_on:
       - mysql
+    networks:
+      - app-network
+
+  angular-frontend:
+    build: ./frontend
+    container_name: angular_frontend
+    restart: unless-stopped
+    ports:
+      - "4200:80"
+    depends_on:
+      - nginx-backend
+    networks:
+      - app-network
+
 volumes:
   db_data:
+
+networks:
+  app-network:
+    driver: bridge
